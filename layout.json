@@ -1,0 +1,388 @@
+{
+  "roles": [
+    {
+      "role": "Graduate Accountant",
+      "company": " Douglas Heck Burrell Chartered Accountants",
+      "trueLat": -27.4698,
+      "trueLng": 153.0251,
+      "lat": -27.4698,
+      "lng": 153.0251,
+      "years": "",
+      "notes": "1992 to 1993 | Built foundation in accounting, tax and company sectretrial. Financial modelling of clubs and family businesses.",
+      "group": "Finance",
+      "style": {
+        "color": "#1f77b4",
+        "opaque": "rgba(31,119,180,0.15)"
+      },
+      "size": {
+        "w": 260,
+        "h": 200
+      }
+    },
+    {
+      "role": "Accountant",
+      "company": " Rio Tinto | Pacific Coal",
+      "trueLat": -27.4685,
+      "trueLng": 153.0267,
+      "lat": -27.4685,
+      "lng": 153.0267,
+      "years": "",
+      "notes": "1993 to 1994 | Supported accounting and IT functions",
+      "group": "Coal",
+      "style": {
+        "color": "#2ca02c",
+        "opaque": "rgba(44,160,44,0.15)"
+      },
+      "size": {
+        "w": 260,
+        "h": 200
+      }
+    },
+    {
+      "role": "Management Accountant",
+      "company": " Rio Tinto | Blair Athol Coal",
+      "trueLat": -22.44,
+      "trueLng": 147.55,
+      "lat": -22.44,
+      "lng": 147.55,
+      "years": "",
+      "notes": "1994 to 1997 | Delivered accounting, reporting, and financial modelling",
+      "group": "Coal",
+      "style": {
+        "color": "#2ca02c",
+        "opaque": "rgba(44,160,44,0.15)"
+      },
+      "size": {
+        "w": 260,
+        "h": 200
+      }
+    },
+    {
+      "role": "Senior Management Accountant",
+      "company": " Rio Tinto | Lihir Gold",
+      "trueLat": -3.0333,
+      "trueLng": 152.6,
+      "lat": -3.0333,
+      "lng": 152.6,
+      "years": "2000-Present",
+      "notes": "1997 to 2000 | Developed management accounting systems and financial modelling",
+      "group": "Gold",
+      "style": {
+        "color": "#ff7f0e",
+        "opaque": "rgba(255,127,14,0.15)"
+      },
+      "size": {
+        "w": 260,
+        "h": 200
+      }
+    },
+    {
+      "role": "Superintendent Accounting ",
+      "company": " Rio Tinto | Lihir Gold",
+      "trueLat": -3.0333,
+      "trueLng": 152.6,
+      "lat": -3.0333,
+      "lng": 152.6,
+      "years": "2000-Present",
+      "notes": "2000 | Managed accounting, treasury, planning, taxation and hedge book. Supported hedge book liquidation and contract miner acquistion",
+      "group": "Gold",
+      "style": {
+        "color": "#ff7f0e",
+        "opaque": "rgba(255,127,14,0.15)"
+      },
+      "size": {
+        "w": 260,
+        "h": 200
+      }
+    },
+    {
+      "role": "Manager Finance & IT",
+      "company": " Suncor Energy | Stuart Oil Shale JV",
+      "trueLat": -23.8287,
+      "trueLng": 151.1532,
+      "lat": -23.8287,
+      "lng": 151.1532,
+      "years": "2000-2001",
+      "notes": "2000 to 2001 | Managed accounting, taxation, IT systems, and JV agreements. Renegotated JV to allow senior JV party to exit.",
+      "group": "Shale Oil",
+      "style": {
+        "color": "#d62728",
+        "opaque": "rgba(214,39,40,0.15)"
+      },
+      "size": {
+        "w": 260,
+        "h": 200
+      }
+    },
+    {
+      "role": "Manager Business Services",
+      "company": " NRG Energy | Gladstone Power Station JV",
+      "trueLat": -23.85,
+      "trueLng": 151.25,
+      "lat": -23.85,
+      "lng": 151.25,
+      "years": "2001-2005",
+      "notes": "2001 to 2005 | Directed finance, IT, procurement, contract management, warehouse and records management",
+      "group": "Power",
+      "style": {
+        "color": "#9467bd",
+        "opaque": "rgba(148,103,189,0.15)"
+      },
+      "size": {
+        "w": 260,
+        "h": 200
+      }
+    },
+    {
+      "role": "Manager Boiler & Turbine Shutdowns",
+      "company": " NRG Energy | Gladstone Power Station JV",
+      "trueLat": -23.85,
+      "trueLng": 151.25,
+      "lat": -23.85,
+      "lng": 151.25,
+      "years": "2005-Present",
+      "notes": "2005 | Led major maintenance shutdowns of boilers and turbines improving asset reliability",
+      "group": "Power",
+      "style": {
+        "color": "#9467bd",
+        "opaque": "rgba(148,103,189,0.15)"
+      },
+      "size": {
+        "w": 260,
+        "h": 200
+      }
+    },
+    {
+      "role": "Regional Financial Controller",
+      "company": " NRG Energy ",
+      "trueLat": -23.85,
+      "trueLng": 151.25,
+      "lat": -23.85,
+      "lng": 151.25,
+      "years": "2006-2007",
+      "notes": "2006 to 2007 | Oversaw accounting, compliance, and governance for Australian entities",
+      "group": "Power",
+      "style": {
+        "color": "#9467bd",
+        "opaque": "rgba(148,103,189,0.15)"
+      },
+      "size": {
+        "w": 260,
+        "h": 200
+      }
+    },
+    {
+      "role": "General Manager Operations",
+      "company": " NRG Energy | Gladstone Power Station JV",
+      "trueLat": -23.85,
+      "trueLng": 151.25,
+      "lat": -23.85,
+      "lng": 151.25,
+      "years": "2007-Present",
+      "notes": "2007 | Accountable for 1,680 MW coal_fired station operations, safety, and commercial outcomes",
+      "group": "Power",
+      "style": {
+        "color": "#9467bd",
+        "opaque": "rgba(148,103,189,0.15)"
+      },
+      "size": {
+        "w": 260,
+        "h": 200
+      }
+    },
+    {
+      "role": "Manager Health, Safety, Commercial Services & Business Improvement",
+      "company": " Rio Tinto | Yarwun Alumina Refinery",
+      "trueLat": -23.82869322,
+      "trueLng": 151.1532165,
+      "lat": -23.82869322,
+      "lng": 151.1532165,
+      "years": "2007-2010",
+      "notes": "2007 to 2010 | Directed health & safety, business improvement, and commercial functions",
+      "group": "Alumina",
+      "style": {
+        "color": "#8c564b",
+        "opaque": "rgba(140,86,75,0.15)"
+      },
+      "size": {
+        "w": 260,
+        "h": 200
+      }
+    },
+    {
+      "role": "Manager Integrated Planning",
+      "company": " Rio Tinto | Controllers",
+      "trueLat": 51.5173,
+      "trueLng": -0.1775,
+      "lat": 51.5173,
+      "lng": -0.1775,
+      "years": "2010-2013",
+      "notes": "2010 to 2013 | Led Rio Tinto\u2019s global 2 year and 5 year planning processes",
+      "group": "Finance",
+      "style": {
+        "color": "#1f77b4",
+        "opaque": "rgba(31,119,180,0.15)"
+      },
+      "size": {
+        "w": 260,
+        "h": 200
+      }
+    },
+    {
+      "role": "General Manager Finance/Controller",
+      "company": " Rio Tinto | Oyu Tolgoi LLC",
+      "trueLat": 47.9185,
+      "trueLng": 106.9177,
+      "lat": 47.9185,
+      "lng": 106.9177,
+      "years": "2013-2016",
+      "notes": "2013 to 2016 | Secured US$4.4B project financing; Led 100+ professionals",
+      "group": "Copper",
+      "style": {
+        "color": "#e377c2",
+        "opaque": "rgba(227,119,194,0.15)"
+      },
+      "size": {
+        "w": 260,
+        "h": 200
+      }
+    },
+    {
+      "role": "Chief Financial Officer",
+      "company": " Rio Tinto | Oyu Tolgoi LLC",
+      "trueLat": 47.9185,
+      "trueLng": 106.9177,
+      "lat": 47.9185,
+      "lng": 106.9177,
+      "years": "2016-2017",
+      "notes": "2016 to 2017 | Executive leadership of finance, IT, procurement, and legal (~370 professionals); Board_level governance",
+      "group": "Copper",
+      "style": {
+        "color": "#e377c2",
+        "opaque": "rgba(227,119,194,0.15)"
+      },
+      "size": {
+        "w": 260,
+        "h": 200
+      }
+    },
+    {
+      "role": "PACE Consulting Transition Leader",
+      "company": " Rio Tinto | PACE Consulting",
+      "trueLat": -27.4709,
+      "trueLng": 153.0305,
+      "lat": -27.4709,
+      "lng": 153.0305,
+      "years": "2017-2018",
+      "notes": "2017 to 2018 | Established internal consulting capability; Led rail strategy and ERP studies",
+      "group": "Consulting",
+      "style": {
+        "color": "#17becf",
+        "opaque": "rgba(23,190,207,0.15)"
+      },
+      "size": {
+        "w": 260,
+        "h": 200
+      }
+    },
+    {
+      "role": "PACE Consulting Leader Project Excellence",
+      "company": " Rio Tinto | PACE Consulting",
+      "trueLat": -27.4709,
+      "trueLng": 153.0305,
+      "lat": -27.4709,
+      "lng": 153.0305,
+      "years": "2018-2019",
+      "notes": "2018 to 2019 | Directed Project Excellence stream; Designed and deployed Momentum globally",
+      "group": "Consulting",
+      "style": {
+        "color": "#17becf",
+        "opaque": "rgba(23,190,207,0.15)"
+      },
+      "size": {
+        "w": 260,
+        "h": 200
+      }
+    },
+    {
+      "role": "RTBS Transformation Study Leader",
+      "company": " Rio Tinto | Information Systems & Technology",
+      "trueLat": -27.4709,
+      "trueLng": 153.0305,
+      "lat": -27.4709,
+      "lng": 153.0305,
+      "years": "2019-Present",
+      "notes": "2019 | Led studies into transformation of Rio Tinto\u2019s enterprise business applications",
+      "group": "Technology",
+      "style": {
+        "color": "#bcbd22",
+        "opaque": "rgba(188,189,34,0.15)"
+      },
+      "size": {
+        "w": 260,
+        "h": 200
+      }
+    },
+    {
+      "role": "Chief Advisor Office of the CIO",
+      "company": " Rio Tinto | Information Systems & Technology",
+      "trueLat": -27.4709,
+      "trueLng": 153.0305,
+      "lat": -27.4709,
+      "lng": 153.0305,
+      "years": "2019-2024",
+      "notes": "2019 to 2024 | Directed IS&T strategy, governance, portfolio management; Introduced Lean Portfolio Management & TBM",
+      "group": "Technology",
+      "style": {
+        "color": "#bcbd22",
+        "opaque": "rgba(188,189,34,0.15)"
+      },
+      "size": {
+        "w": 260,
+        "h": 200
+      }
+    },
+    {
+      "role": "Chief Advisor Office of CIO & Head of IS&T Transformation Program",
+      "company": " Rio Tinto | Information Systems & Technology",
+      "trueLat": -27.47,
+      "trueLng": 153.031,
+      "lat": -27.47,
+      "lng": 153.031,
+      "years": "2024-2025",
+      "notes": "2024 to 2025 | Led implementation of Products & Platform Operating Model; Culture, Leadership, and Capability uplift",
+      "group": "Technology",
+      "style": {
+        "color": "#bcbd22",
+        "opaque": "rgba(188,189,34,0.15)"
+      },
+      "size": {
+        "w": 260,
+        "h": 200
+      }
+    },
+    {
+      "role": "General Manager Business Partnering & Domain Management",
+      "company": " Rio Tinto | Information Systems & Technology",
+      "trueLat": -27.47,
+      "trueLng": 153.031,
+      "lat": -27.47,
+      "lng": 153.031,
+      "years": "2025-Present",
+      "notes": "2025 to Present | Partnered with 60 MDs and 250 GMs; Established Domain Operating Model and technology roadmaps",
+      "group": "Technology",
+      "style": {
+        "color": "#bcbd22",
+        "opaque": "rgba(188,189,34,0.15)"
+      },
+      "size": {
+        "w": 260,
+        "h": 200
+      }
+    }
+  ],
+  "summaryPos": {
+    "lat": 30,
+    "lng": 0
+  }
+}

@@ -1,0 +1,10 @@
+# Career Map Generator - Python Requirements
+# ===========================================
+# Core dependencies for generating interactive career maps
+#
+# INSTALLATION:
+#   pip install -r requirements.txt
+#
+# USAGE:
+#   python career_map.py
+pandas>=1.5.0

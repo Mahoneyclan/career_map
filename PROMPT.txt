@@ -1,0 +1,15 @@
+PROMPT : 
+
+I need production‑ready Python code that is fully functional and free of placeholders. 
+
+Please generate a complete script that meets these requirements: 
+1. The code must run end‑to‑end without requiring manual insertion of missing parts. 
+2. All functions, classes, and logic must be fully implemented — no stubs, TODOs, or placeholder comments. 
+3. Include robust error handling, clear variable names, and explanatory inline comments where appropriate. 
+4. Ensure the script is self‑contained and executable in a standard Python 3 environment. 
+5. If external libraries are required, list them explicitly at the top with import statements. 
+6. Provide realistic sample data or logic for any inputs so the script can be tested immediately. 
+7. Avoid vague constructs like “...” or “pass”; instead, implement working logic. 
+8. Optimize for readability, maintainability, and correctness. 
+
+Deliver the final code in one complete block, ready to copy and run. 
