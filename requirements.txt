@@ -8,3 +8,6 @@
 # USAGE:
 #   python career_map.py
 pandas>=1.5.0
+requests
+pdfplumber 
+geopy

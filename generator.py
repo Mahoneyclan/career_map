@@ -1,6 +1,7 @@
 # generator.py
 
 import sys
+import shutil
 import webbrowser
 import json
 from pathlib import Path
@@ -135,8 +136,17 @@ def generate(open_after: bool = False) -> None:
     
     # 4. Generate Output
     html = build_html(roles, summary_html, summary_pos)
-    Path(OUTPUT_HTML).write_text(html, encoding="utf-8")
-    
+    output_path = Path(OUTPUT_HTML)
+    output_path.write_text(html, encoding="utf-8")
+
+    # Copy JavaScript file to output directory
+    js_source = Path(__file__).parent / "static" / "career_map.js"
+    js_dest = output_path.parent / "career_map.js"
+    if js_source.exists():
+        shutil.copy(js_source, js_dest)
+    else:
+        print(f"⚠️ Warning: {js_source} not found", file=sys.stderr)
+
     print(f"\n✅ Generated {OUTPUT_HTML} with {len(roles)} roles")
     print(f"🎯 First role: {roles[0]['role']} (Green border)")
     print(f"🎯 Last role: {roles[-1]['role']} (Red border)")

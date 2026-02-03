@@ -1,11 +1,9 @@
-# html_generator.py - WITH PROPER RESIZE FUNCTIONALITY
+# html_generator.py - Generates interactive HTML career map
 import json
 from typing import List, Tuple, Dict
 
 from config import (
-    LAYOUT_JSON, 
-    FIRST_ROLE_ICON, 
-    LAST_ROLE_ICON,
+    LAYOUT_JSON,
     CARD_STYLE,
     SUMMARY_STYLE,
     TOOLBAR_STYLE,
@@ -25,11 +23,13 @@ from config import (
     ICON_STYLE
 )
 
+
 def build_summary_html(rows: List[Tuple[str, str]]) -> str:
     """Builds HTML content for the summary box."""
     if not rows:
         return "<i>No summary data</i>"
     return "<br><br>".join(f"<b>{k}</b> - {v}" for k, v in rows)
+
 
 def build_legend_html() -> str:
     """Builds legend HTML from config."""
@@ -47,21 +47,13 @@ def build_legend_html() -> str:
                 <div class="legend-icon">{item_style}</div>
                 <span>{item_label}</span>
             </div>''')
-    
+
     return "\n".join(legend_items_html)
 
-def build_html(roles_data: List[Dict], summary_html: str, summary_pos: Dict[str, float]) -> str:
-    """
-    Generates the complete interactive HTML/JavaScript map.
-    """
-    roles_json = json.dumps(roles_data, ensure_ascii=False)
-    summary_pos_json = json.dumps(summary_pos)
-    
-    # Build legend HTML from config
-    legend_html = build_legend_html()
-    
-    # Build CSS from config
-    css = f"""
+
+def build_css() -> str:
+    """Builds the complete CSS stylesheet from config."""
+    return f"""
     html,body{{margin:0;padding:0;height:100%;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Oxygen,Ubuntu,Cantarell,sans-serif;}}
     #map{{width:100%;height:100%;}}
 
@@ -232,34 +224,40 @@ def build_html(roles_data: List[Dict], summary_html: str, summary_pos: Dict[str,
     .legend-icon {{ margin-right: 8px; font-size: 14px; }}
     .legend-border {{ width: 20px; height: 4px; margin-right: 8px; border-radius: 2px; }}
     """
-    
-    # JavaScript configuration - USING ARROW_STYLE
-    js_config = f"""
-    // Path styling
-    const PATH_COLOR = '{PATH_STYLE["color"]}';
-    const PATH_WEIGHT = {PATH_STYLE["weight"]};
-    const PATH_OPACITY = {PATH_STYLE["opacity"]};
-    
-    // Arrow styling - MULTIPLE ARROWS ALONG LINES
-    const ARROW_SIZE = {ARROW_STYLE["pixel_size"]};
-    const ARROW_OFFSET = '{ARROW_STYLE["offset"]}';
-    const ARROW_REPEAT = '{ARROW_STYLE["repeat"]}';  // Changed from 0 to '20%'
-    const ARROW_STROKE_COLOR = '{ARROW_STYLE["stroke_color"]}';
-    const ARROW_FILL_COLOR = '{ARROW_STYLE["fill_color"]}';
-    const ARROW_STROKE_WEIGHT = {ARROW_STYLE["stroke_weight"]};
-    const ARROW_STROKE_OPACITY = {ARROW_STYLE["stroke_opacity"]};
-    const ARROW_FILL_OPACITY = {ARROW_STYLE["fill_opacity"]};
-    
-    // Anchor line styling
-    const ANCHOR_COLOR = '{ANCHOR_LINE_STYLE["color"]}';
-    const ANCHOR_WEIGHT = {ANCHOR_LINE_STYLE["weight"]};
-    const ANCHOR_OPACITY = {ANCHOR_LINE_STYLE["opacity"]};
-    
-    // True marker styling
-    const TRUE_MARKER_RADIUS = {TRUE_MARKER_STYLE["radius"]};
-    const TRUE_MARKER_COLOR = '{TRUE_MARKER_STYLE["color"]}';
+
+
+def build_js_config(roles_data: List[Dict], summary_html: str, summary_pos: Dict[str, float]) -> str:
+    """Builds the JavaScript configuration object."""
+    config = {
+        "ROLES": roles_data,
+        "SUMMARY_HTML": summary_html,
+        "SUMMARY_POS": summary_pos,
+        "LAYOUT_JSON": LAYOUT_JSON,
+        "PATH_STYLE": PATH_STYLE,
+        "ARROW_STYLE": ARROW_STYLE,
+        "ANCHOR_LINE_STYLE": ANCHOR_LINE_STYLE,
+        "TRUE_MARKER_STYLE": TRUE_MARKER_STYLE
+    }
+
+    return f"window.CAREER_MAP_CONFIG = {json.dumps(config, ensure_ascii=False)};"
+
+
+def build_html(roles_data: List[Dict], summary_html: str, summary_pos: Dict[str, float]) -> str:
     """
-    
+    Generates the complete interactive HTML career map.
+
+    Args:
+        roles_data: List of role dictionaries with position and styling info
+        summary_html: HTML content for the summary box
+        summary_pos: Dictionary with 'lat' and 'lng' for summary position
+
+    Returns:
+        Complete HTML document as string
+    """
+    css = build_css()
+    legend_html = build_legend_html()
+    js_config = build_js_config(roles_data, summary_html, summary_pos)
+
     return f'''<!doctype html>
 <html>
 <head>
@@ -284,355 +282,7 @@ def build_html(roles_data: List[Dict], summary_html: str, summary_pos: Dict[str,
 
 <div id="map"></div>
 
-<script>
-{js_config}
-
-const ROLES = {roles_json};
-const SUMMARY_HTML = `{summary_html}`;
-const SUMMARY_POS = {summary_pos_json};
-
-const map = L.map('map', {{zoomControl:true}}).setView([20,0],2);
-L.tileLayer('https://{{s}}.tile.openstreetmap.org/{{z}}/{{x}}/{{y}}.png', {{
-    attribution:'© OpenStreetMap contributors',
-    maxZoom:18
-}}).addTo(map);
-
-const markers = [];
-let pathLine = null;
-let arrowDecorator = null;
-
-function updatePathWithArrows() {{
-    const coords = markers.map(m => m.getLatLng());
-    
-    if (pathLine) map.removeLayer(pathLine);
-    if (arrowDecorator) map.removeLayer(arrowDecorator);
-    
-    if (coords.length > 1) {{
-        pathLine = L.polyline(coords, {{
-            color: PATH_COLOR,
-            weight: PATH_WEIGHT,
-            opacity: PATH_OPACITY,
-            lineCap: 'round',
-            lineJoin: 'round'
-        }}).addTo(map);
-        
-        if (typeof L.polylineDecorator === 'undefined') {{
-            console.error('Leaflet PolylineDecorator plugin not loaded!');
-            return;
-        }}
-        
-        arrowDecorator = L.polylineDecorator(pathLine, {{
-            patterns: [
-                {{
-                    offset: ARROW_OFFSET,
-                    repeat: ARROW_REPEAT,
-                    symbol: L.Symbol.arrowHead({{
-                        pixelSize: ARROW_SIZE,
-                        polygon: true,
-                        pathOptions: {{
-                            stroke: true,
-                            color: ARROW_STROKE_COLOR,
-                            weight: ARROW_STROKE_WEIGHT,
-                            opacity: ARROW_STROKE_OPACITY,
-                            fillOpacity: ARROW_FILL_OPACITY,
-                            fillColor: ARROW_FILL_COLOR
-                        }}
-                    }})
-                }}
-            ]
-        }}).addTo(map);
-    }}
-}}
-
-// PROPER RESIZE HANDLER
-function attachResize(marker, cardId) {{
-    function findAndBind() {{
-        const card = document.getElementById(cardId);
-        const handle = card?.querySelector('.resize-handle');
-        
-        if (!card || !handle) {{
-            return setTimeout(findAndBind, 50);
-        }}
-        
-        let isResizing = false;
-        let startX = 0, startY = 0, startW = 0, startH = 0;
-        
-        // Remove any existing listeners to prevent duplicates
-        const newHandle = handle.cloneNode(true);
-        handle.parentNode.replaceChild(newHandle, handle);
-        
-        newHandle.addEventListener('mousedown', function(e) {{
-            isResizing = true;
-            startX = e.clientX;
-            startY = e.clientY;
-            startW = marker._size.w;
-            startH = marker._size.h;
-            e.stopPropagation();
-            e.preventDefault();
-            
-            document.addEventListener('mousemove', onMove);
-            document.addEventListener('mouseup', onUp);
-        }});
-        
-        function onMove(e) {{
-            if (!isResizing) return;
-            const deltaX = e.clientX - startX;
-            const deltaY = e.clientY - startY;
-            
-            const newW = Math.max(160, Math.min(600, startW + deltaX));
-            const newH = Math.max(140, Math.min(600, startH + deltaY));
-            
-            marker._size = {{w: newW, h: newH}};
-            card.style.width = newW + 'px';
-            card.style.height = newH + 'px';
-            
-            // Recreate icon with new size
-            marker.setIcon(L.divIcon({{
-                html: card.outerHTML,
-                className: "",
-                iconSize: [newW, newH],
-                iconAnchor: [newW/2, newH/2]
-            }}));
-            
-            // Re-attach resize handler to new DOM element
-            setTimeout(() => attachResize(marker, cardId), 0);
-        }}
-        
-        function onUp() {{
-            isResizing = false;
-            document.removeEventListener('mousemove', onMove);
-            document.removeEventListener('mouseup', onUp);
-            saveLayout();
-        }}
-    }}
-    
-    findAndBind();
-}}
-
-function saveLayout() {{
-    const layout = {{
-        roles: ROLES.map((r, i) => {{
-            const m = markers[i];
-            const pos = m.getLatLng();
-            return {{
-                role: r.role,
-                company: r.company,
-                years: r.years,
-                notes: r.notes,
-                group: r.group,
-                lat: pos.lat,
-                lng: pos.lng,
-                trueLat: r.trueLat,      // Use original from data
-                trueLng: r.trueLng,      // Use original from data
-                size: m._size            // Save the current size
-            }};
-        }}),
-        summaryPos: summaryMarker.getLatLng(),
-        summarySize: summaryMarker._size  // Save summary size too
-    }};
-    localStorage.setItem('careerMapLayout', JSON.stringify(layout));
-}}
-
-// Create role markers
-ROLES.forEach((role, i) => {{
-    const size = role.size || {{w: 240, h: 200}};
-    const cardId = 'role-card-' + i;
-    
-    const isFirst = i === 0;
-    const isLast = i === ROLES.length - 1;
-    const cardClass = isFirst ? 'role-card first-role' : isLast ? 'role-card last-role' : 'role-card';
-    
-    const seniorityStyle = role.seniorityStyle || {{}};
-    
-    const iconHTML = `
-        <div class="${{cardClass}}" id="${{cardId}}" style="width:${{size.w}}px;height:${{size.h}}px;
-            --border-color: ${{seniorityStyle.border_color || '#e6e9ef'}};
-            --border-width: ${{seniorityStyle.border_width || '2px'}};
-            --shadow: ${{seniorityStyle.shadow || '0 3px 12px rgba(0,0,0,0.15)'}};">
-            <div class="resize-handle"></div>
-            <div class="banner" style="background:${{role.style.color}}">${{role.role}}</div>
-            <div class="sub-banner" style="--opaque-color:${{role.style.opaque}}">
-                <span class="company">${{role.company}}</span>
-                <div class="date-seniority-row">
-                    <span class="years">${{role.years}}</span>
-                    <span class="seniority">${{role.seniority}}</span>
-                </div>
-            </div>
-            <div class="achievements">${{role.notes}}</div>
-        </div>
-    `;
-    
-    const marker = L.marker([role.lat, role.lng], {{
-        icon: L.divIcon({{html: iconHTML, className: "", iconSize: [size.w, size.h], iconAnchor: [size.w/2, size.h/2]}}),
-        draggable: true
-    }}).addTo(map);
-    
-    marker._cardId = cardId;
-    marker._trueLat = role.trueLat;    // Store original true location
-    marker._trueLng = role.trueLng;    // Store original true location
-    marker._size = {{w: size.w, h: size.h}};
-    
-    // Anchor line to true location
-    marker._anchorLine = L.polyline([
-        [marker._trueLat, marker._trueLng],
-        [role.lat, role.lng]
-    ], {{color: ANCHOR_COLOR, weight: ANCHOR_WEIGHT, opacity: ANCHOR_OPACITY}}).addTo(map);
-    
-    L.circleMarker([marker._trueLat, marker._trueLng], {{
-        radius: TRUE_MARKER_RADIUS,
-        color: TRUE_MARKER_COLOR,
-        fillColor: TRUE_MARKER_COLOR,
-        fillOpacity: 1,
-        weight: 2,
-        opacity: 0.8
-    }}).addTo(map);
-    
-    marker.on('drag', () => {{
-        const pos = marker.getLatLng();
-        marker._anchorLine.setLatLngs([[marker._trueLat, marker._trueLng], [pos.lat, pos.lng]]);
-        updatePathWithArrows();
-    }});
-    
-    marker.on('dragend', () => saveLayout());
-    
-    attachResize(marker, cardId);
-    markers.push(marker);
-}});
-
-updatePathWithArrows();
-
-// Load saved layout from browser storage
-window.addEventListener('DOMContentLoaded', () => {{
-    const saved = localStorage.getItem('careerMapLayout');
-    if (!saved) return;
-    
-    try {{
-        const layout = JSON.parse(saved);
-        layout.roles.forEach((savedRole, i) => {{
-            if (markers[i]) {{
-                // Restore position
-                markers[i].setLatLng([savedRole.lat, savedRole.lng]);
-                
-                // Restore size if available
-                if (savedRole.size) {{
-                    markers[i]._size = savedRole.size;
-                    
-                    // Update the card with saved size
-                    const card = document.getElementById(markers[i]._cardId);
-                    if (card) {{
-                        card.style.width = savedRole.size.w + 'px';
-                        card.style.height = savedRole.size.h + 'px';
-                        
-                        // Recreate marker icon with saved size
-                        markers[i].setIcon(L.divIcon({{
-                            html: card.outerHTML,
-                            className: "",
-                            iconSize: [savedRole.size.w, savedRole.size.h],
-                            iconAnchor: [savedRole.size.w/2, savedRole.size.h/2]
-                        }}));
-                        
-                        // Re-attach resize handler
-                        setTimeout(() => attachResize(markers[i], markers[i]._cardId), 0);
-                    }}
-                }}
-                
-                // Update anchor line
-                if (markers[i]._anchorLine) {{
-                    markers[i]._anchorLine.setLatLngs([
-                        [savedRole.trueLat || markers[i]._trueLat, savedRole.trueLng || markers[i]._trueLng],
-                        [savedRole.lat, savedRole.lng]
-                    ]);
-                }}
-            }}
-        }});
-        
-        // Restore summary position
-        if (layout.summaryPos) {{
-            summaryMarker.setLatLng([layout.summaryPos.lat, layout.summaryPos.lng]);
-        }}
-        
-        // Restore summary size
-        if (layout.summarySize) {{
-            summaryMarker._size = layout.summarySize;
-            const summaryCard = document.getElementById(summaryCardId);
-            if (summaryCard) {{
-                summaryCard.style.width = layout.summarySize.w + 'px';
-                summaryCard.style.height = layout.summarySize.h + 'px';
-                
-                // Recreate summary icon with saved size
-                const newSummaryIconHTML = `
-                    <div class="summary-card" id="${{summaryCardId}}" style="width:${{layout.summarySize.w}}px;height:${{layout.summarySize.h}}px;">
-                        <div class="resize-handle"></div>
-                        <div class="banner">Professional Summary</div>
-                        <div class="content">${{SUMMARY_HTML}}</div>
-                    </div>
-                `;
-                summaryMarker.setIcon(L.divIcon({{
-                    html: newSummaryIconHTML,
-                    className: "",
-                    iconSize: [layout.summarySize.w, layout.summarySize.h],
-                    iconAnchor: [layout.summarySize.w/2, layout.summarySize.h/2]
-                }}));
-                
-                // Re-attach resize handler for summary
-                setTimeout(() => attachResize(summaryMarker, summaryCardId), 0);
-            }}
-        }}
-        
-        updatePathWithArrows();
-    }} catch (e) {{
-        console.error('Failed to restore layout:', e);
-        localStorage.removeItem('careerMapLayout');
-    }}
-}});
-
-// Summary Box
-const summarySize = {{w: 300, h: 240}};
-const summaryCardId = 'summary-card';
-const summaryIconHTML = `
-    <div class="summary-card" id="${{summaryCardId}}" style="width:${{summarySize.w}}px;height:${{summarySize.h}}px;">
-        <div class="resize-handle"></div>
-        <div class="banner">Professional Summary</div>
-        <div class="content">${{SUMMARY_HTML}}</div>
-    </div>
-`;
-const summaryIcon = L.divIcon({{html: summaryIconHTML, className: "", iconSize: [summarySize.w, summarySize.h], iconAnchor: [summarySize.w/2, summarySize.h/2]}});
-const summaryMarker = L.marker([SUMMARY_POS.lat, SUMMARY_POS.lng], {{
-    icon: summaryIcon,
-    draggable: true
-}}).addTo(map);
-
-summaryMarker._cardId = summaryCardId;
-summaryMarker._size = {{w: summarySize.w, h: summarySize.h}};
-
-attachResize(summaryMarker, summaryCardId);
-summaryMarker.on('dragend', () => saveLayout());
-
-// Reset button
-document.getElementById('resetBtn').addEventListener('click', () => {{
-    if (confirm('Reset all positions to geographic defaults?')) {{
-        localStorage.removeItem('careerMapLayout');
-        location.reload();
-    }}
-}});
-
-// Save button
-document.getElementById('saveBtn').addEventListener('click', () => {{
-    const layout = localStorage.getItem('careerMapLayout');
-    if (!layout) {{
-        alert('No layout changes to save yet. Move or resize items first.');
-        return;
-    }}
-    
-    const blob = new Blob([layout], {{type: 'application/json'}});
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = '{LAYOUT_JSON}';
-    a.click();
-    URL.revokeObjectURL(url);
-    alert('Layout saved to {LAYOUT_JSON}');
-}});
-</script>
+<script>{js_config}</script>
+<script src="career_map.js"></script>
 </body>
 </html>'''

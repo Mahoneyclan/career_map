@@ -38,11 +38,12 @@ def parse_date(date_str: Any) -> datetime:
             
             month = month_dict.get(month_str[:3], 1)
             
-            # Handle 2-digit years intelligently
+            # Handle 2-digit years intelligently using sliding window
             year = int(year_str)
             if len(year_str) == 2:
-                # Assuming years 00-25 are 2000-2025, 26-99 are 1926-1999
-                if year <= 25:
+                current_year = datetime.now().year
+                cutoff = (current_year + 10) % 100  # 10 years into the future
+                if year <= cutoff:
                     year += 2000
                 else:
                     year += 1900
